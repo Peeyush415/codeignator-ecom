@@ -11,8 +11,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 RUN docker-php-ext-install intl mbstring zip \
     && a2enmod rewrite \
-    && php -r "exit(extension_loaded('sqlite3') ? 0 : 1);" \
-        || (docker-php-ext-install sqlite3)
+    && for ext in sqlite3 mysqli pdo_mysql; do \
+        php -r "exit(extension_loaded('$ext') ? 0 : 1);" || docker-php-ext-install "$ext"; \
+    done
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
