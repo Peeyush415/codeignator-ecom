@@ -9,8 +9,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         git \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-RUN docker-php-ext-install intl mbstring sqlite3 zip \
-    && a2enmod rewrite
+RUN docker-php-ext-install intl mbstring zip \
+    && a2enmod rewrite \
+    && php -r "exit(extension_loaded('sqlite3') ? 0 : 1);" \
+        || (docker-php-ext-install sqlite3)
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
