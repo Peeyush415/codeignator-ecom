@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: codeignator-ecom
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: CI_ENVIRONMENT
+        value: production
+      - key: database.default.DBDriver
+        value: SQLite3
+      - key: database.default.database
+        value: database.db
+      - key: app.baseURL
+        sync: false
