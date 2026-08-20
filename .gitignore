@@ -124,3 +124,28 @@ _modules/*
 
 /results/
 /phpunit.xml
+
+#-------------------------
+# Secrets & Local Overrides
+#-------------------------
+.env.*
+!.env.example
+auth.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_rsa.pub
+credentials.json
+service-account*.json
+.aws/
+
+#-------------------------
+# Local Databases / Dumps
+#-------------------------
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+*.sql.gz
